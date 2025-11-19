@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:03,000
+Hello! Welcome to this example.
+
+2
+00:00:03,500 --> 00:00:07,000
+This is a sample subtitle file.
+
+3
+00:00:08,000 --> 00:00:11,500
+It demonstrates how the converter works.
+
+4
+00:00:12,000 --> 00:00:15,000
+Each subtitle will be converted to speech.
+
+5
+00:00:15,500 --> 00:00:19,000
+The timing will match the original subtitles.
+
+6
+00:00:20,000 --> 00:00:23,000
+Try it with your own SRT files!
