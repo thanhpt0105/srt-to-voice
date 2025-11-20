@@ -34,3 +34,5 @@ output/
 .idea/
 *.swp
 *.swo
+
+input/

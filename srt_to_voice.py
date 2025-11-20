@@ -67,11 +67,17 @@ class SRTToVoiceConverter:
         
     def load_subtitles(self) -> None:
         """Load and parse the SRT file."""
-        try:
-            self.subtitles = pysrt.open(self.srt_file, encoding='utf-8')
-            print(f"✓ Loaded {len(self.subtitles)} subtitles from {self.srt_file.name}")
-        except Exception as e:
-            raise RuntimeError(f"Failed to parse SRT file: {e}")
+        encodings = ['utf-8', 'utf-16', 'utf-16-le', 'utf-16-be', 'iso-8859-1', 'cp1252']
+        
+        for encoding in encodings:
+            try:
+                self.subtitles = pysrt.open(self.srt_file, encoding=encoding)
+                print(f"✓ Loaded {len(self.subtitles)} subtitles from {self.srt_file.name} (encoding: {encoding})")
+                return
+            except (UnicodeDecodeError, UnicodeError):
+                continue
+        
+        raise RuntimeError(f"Failed to parse SRT file: Could not decode with any of the supported encodings: {encodings}")
     
     def detect_language(self) -> str:
         """
